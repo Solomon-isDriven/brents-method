@@ -5,20 +5,20 @@
 
 /* ── CSS Variables ─────────────────────────────── */
 :root {
-  --color-bg:         #f7f4ef;
-  --color-surface:    #ffffff;
-  --color-surface-2:  #f0ece4;
-  --color-border:     #e2ddd5;
+  --color-bg:         #f4f1ea;
+  --color-surface:    #fbf9f4;
+  --color-surface-2:  #ebe6db;  
+  --color-border:     #d9d2c4;
 
-  --color-primary:    #1a3a5c;   /* deep navy */
-  --color-accent:     #c06b2a;   /* warm amber */
-  --color-secondary:  #4a8fa8;   /* teal */
-  --color-success:    #2d7a4f;
-  --color-error:      #b0380a;
+  --color-primary:    #2b3a2e;   /* deep navy */
+  --color-accent:     #b8552d;   /* warm amber */
+  --color-secondary:  #6b8e8a;   /* teal */
+  --color-success:    #5a7a4a;
+  --color-error:      #8e2f1a;
 
-  --color-text:       #1c1c1e;
-  --color-text-dim:   #6b6560;
-  --color-muted:      #c4bfb8;
+  --color-text:       #1f2422;
+  --color-text-dim:   #6e6a62;
+  --color-muted:      #b6b0a4;
 
   --font-display:     'Playfair Display', Georgia, serif;
   --font-body:        'DM Sans', system-ui, sans-serif;
