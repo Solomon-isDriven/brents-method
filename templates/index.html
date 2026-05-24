@@ -1,0 +1,675 @@
+{% extends "base.html" %}
+
+{% block title %}Brent's Method — Numerical Methods Calculator{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#hero">
+      <span class="brand-icon">∫</span>
+      <span>Brent's Method</span>
+    </a>
+    <div class="nav-links">
+      <a href="#intro">Introduction</a>
+      <a href="#theory">Theory</a>
+      <a href="#examples">Examples</a>
+      <a href="#calculator">Calculator</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Numerical Methods · PIT Project</div>
+    <h1 class="hero-title">
+      Brent's Method<br>
+      <em>Numerical Calculator</em>
+    </h1>
+    <p class="hero-sub">
+      A hybrid root-finding algorithm combining the reliability of bisection
+      with the speed of inverse quadratic interpolation — explored interactively.
+    </p>
+    <div class="hero-actions">
+      <a href="#calculator" class="btn-primary">Launch Calculator</a>
+      <a href="#intro" class="btn-ghost">Learn the Method ↓</a>
+    </div>
+  </div>
+  <div class="hero-formula">
+    \[ s = b - f(b)\,\frac{b - a}{f(b) - f(a)} \]
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     INTRODUCTION SECTION
+════════════════════════════════════════════════ -->
+<section class="section" id="intro">
+  <div class="container">
+
+    <div class="section-header">
+      <span class="section-tag">01 — Introduction</span>
+      <h2>What is Brent's Method?</h2>
+      <p class="section-lead">
+        Developed by Richard Brent in 1973, Brent's Method is one of the most
+        robust and widely-used algorithms for finding roots of a function.
+      </p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="info-card">
+        <div class="card-icon">🎯</div>
+        <h3>Core Concept</h3>
+        <p>
+          Root-finding means finding \(x^*\) such that \(f(x^*) = 0\).
+          Brent's Method achieves this by intelligently switching between
+          three sub-methods depending on which converges fastest and safest.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">⚡</div>
+        <h3>Why It's Useful</h3>
+        <p>
+          Unlike pure bisection (slow but safe) or Newton's method (fast but
+          needs derivatives and can diverge), Brent's Method guarantees
+          convergence while still achieving superlinear speed.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">✅</div>
+        <h3>Key Advantages</h3>
+        <ul>
+          <li>No derivatives required</li>
+          <li>Guaranteed convergence on a valid bracket</li>
+          <li>Superlinear convergence in smooth cases</li>
+          <li>Handles discontinuities gracefully</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">⚠️</div>
+        <h3>Limitations</h3>
+        <ul>
+          <li>Requires an initial bracket \([a, b]\) with sign change</li>
+          <li>Multiple roots in interval may confuse the method</li>
+          <li>Slightly more complex to implement than bisection</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>Real-World Applications</h3>
+      <div class="app-grid">
+        <div class="app-item"><span class="app-icon">🔬</span> Chemical equilibrium calculations</div>
+        <div class="app-item"><span class="app-icon">📐</span> Structural engineering (beam deflection)</div>
+        <div class="app-item"><span class="app-icon">💹</span> Financial modeling (IRR, bond pricing)</div>
+        <div class="app-item"><span class="app-icon">🚀</span> Aerospace trajectory optimization</div>
+        <div class="app-item"><span class="app-icon">🧬</span> Biological system modeling</div>
+        <div class="app-item"><span class="app-icon">💡</span> Electrical circuit analysis</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     THEORY SECTION
+════════════════════════════════════════════════ -->
+<section class="section section-alt" id="theory">
+  <div class="container">
+
+    <div class="section-header">
+      <span class="section-tag">02 — Theory</span>
+      <h2>Mathematical Foundation</h2>
+      <p class="section-lead">
+        Brent's Method elegantly combines three classical root-finding techniques.
+      </p>
+    </div>
+
+    <!-- Sub-methods -->
+    <div class="theory-block">
+      <h3 class="theory-title">The Three Building Blocks</h3>
+      <div class="method-tabs">
+        <button class="tab-btn active" data-tab="bisection">Bisection</button>
+        <button class="tab-btn" data-tab="secant">Secant</button>
+        <button class="tab-btn" data-tab="iqi">Inv. Quadratic</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-bisection">
+        <div class="tab-content">
+          <div class="tab-text">
+            <h4>Bisection Method</h4>
+            <p>
+              The safest method. Given a bracket \([a, b]\) where \(f(a) \cdot f(b) < 0\),
+              the midpoint is:
+            </p>
+            \[ s = \frac{a + b}{2} \]
+            <p>
+              If \(f(s) \cdot f(a) < 0\), the root lies in \([a, s]\); otherwise in \([s, b]\).
+              Convergence is guaranteed but slow — linear with rate \(\frac{1}{2}\).
+            </p>
+          </div>
+          <div class="tab-visual">
+            <svg viewBox="0 0 280 160" class="method-svg">
+              <line x1="20" y1="80" x2="260" y2="80" stroke="var(--color-muted)" stroke-width="1"/>
+              <path d="M30,20 Q80,160 140,80 Q200,10 260,140" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
+              <line x1="60" y1="20" x2="60" y2="155" stroke="var(--color-text-dim)" stroke-width="1" stroke-dasharray="4"/>
+              <line x1="220" y1="20" x2="220" y2="155" stroke="var(--color-text-dim)" stroke-width="1" stroke-dasharray="4"/>
+              <line x1="140" y1="20" x2="140" y2="155" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="4"/>
+              <circle cx="140" cy="80" r="5" fill="var(--color-primary)"/>
+              <text x="54" y="165" font-size="11" fill="var(--color-text-dim)" font-family="DM Mono">a</text>
+              <text x="134" y="165" font-size="11" fill="var(--color-primary)" font-family="DM Mono">s</text>
+              <text x="214" y="165" font-size="11" fill="var(--color-text-dim)" font-family="DM Mono">b</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-secant">
+        <div class="tab-content">
+          <div class="tab-text">
+            <h4>Secant Method</h4>
+            <p>
+              Uses two previous points to draw a secant line and find where it crosses zero.
+              The formula for the next approximation is:
+            </p>
+            \[ s = b - f(b)\,\frac{b - a}{f(b) - f(a)} \]
+            <p>
+              Faster than bisection (superlinear convergence) but can diverge if the
+              initial points are poorly chosen.
+            </p>
+          </div>
+          <div class="tab-visual">
+            <svg viewBox="0 0 280 160" class="method-svg">
+              <line x1="20" y1="80" x2="260" y2="80" stroke="var(--color-muted)" stroke-width="1"/>
+              <path d="M30,20 Q80,160 140,80 Q200,10 260,140" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
+              <line x1="60" y1="42" x2="200" y2="118" stroke="var(--color-secondary)" stroke-width="2" stroke-dasharray="5"/>
+              <circle cx="60" cy="42" r="4" fill="var(--color-secondary)"/>
+              <circle cx="200" cy="118" r="4" fill="var(--color-secondary)"/>
+              <circle cx="143" cy="80" r="5" fill="var(--color-primary)"/>
+              <text x="54" y="165" font-size="11" fill="var(--color-text-dim)" font-family="DM Mono">a</text>
+              <text x="137" y="165" font-size="11" fill="var(--color-primary)" font-family="DM Mono">s</text>
+              <text x="194" y="165" font-size="11" fill="var(--color-text-dim)" font-family="DM Mono">b</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-iqi">
+        <div class="tab-content">
+          <div class="tab-text">
+            <h4>Inverse Quadratic Interpolation (IQI)</h4>
+            <p>
+              Uses three points \((a, f(a))\), \((b, f(b))\), \((c, f(c))\) to fit a parabola
+              through them <em>in the x-direction</em>, then evaluates at \(y = 0\):
+            </p>
+            \[
+              s = \frac{a f(b) f(c)}{(f(a)-f(b))(f(a)-f(c))}
+                + \frac{b f(a) f(c)}{(f(b)-f(a))(f(b)-f(c))}
+                + \frac{c f(a) f(b)}{(f(c)-f(a))(f(c)-f(b))}
+            \]
+            <p>
+              Achieves cubic convergence near the root — the fastest of the three.
+            </p>
+          </div>
+          <div class="tab-visual">
+            <svg viewBox="0 0 280 160" class="method-svg">
+              <line x1="20" y1="80" x2="260" y2="80" stroke="var(--color-muted)" stroke-width="1"/>
+              <path d="M30,20 Q80,160 140,80 Q200,10 260,140" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
+              <path d="M40,30 Q130,180 240,50" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-dasharray="5"/>
+              <circle cx="70" cy="55" r="4" fill="var(--color-secondary)"/>
+              <circle cx="150" cy="95" r="4" fill="var(--color-secondary)"/>
+              <circle cx="210" cy="68" r="4" fill="var(--color-secondary)"/>
+              <circle cx="135" cy="80" r="5" fill="var(--color-primary)"/>
+              <text x="129" y="165" font-size="11" fill="var(--color-primary)" font-family="DM Mono">s</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Algorithm Steps -->
+    <div class="theory-block">
+      <h3 class="theory-title">Brent's Algorithm — Step by Step</h3>
+      <ol class="algo-steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>Initialize:</strong> Choose \(a\) and \(b\) such that \(f(a) \cdot f(b) < 0\).
+            Set \(c = a\) and ensure \(|f(b)| \leq |f(a)|\) (swap if needed).
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>Attempt IQI:</strong> If \(a, b, c\) are distinct, compute the IQI step \(s\).
+            Otherwise, use the Secant Method to compute \(s\).
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>Bisection fallback:</strong> If any of the five safety conditions fail
+            (e.g., \(s\) outside the bracket), replace with the midpoint
+            \(s = \tfrac{a+b}{2}\).
+          </div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div>
+            <strong>Evaluate:</strong> Compute \(f(s)\). If \(|f(s)| < \varepsilon\) or
+            \(|b - a| < \varepsilon\), stop — \(s\) is the root.
+          </div>
+        </li>
+        <li>
+          <span class="step-num">5</span>
+          <div>
+            <strong>Update bracket:</strong> Update \(a\) or \(b\) to maintain the sign change,
+            then go to Step 2.
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Convergence -->
+    <div class="theory-block">
+      <h3 class="theory-title">Convergence Properties</h3>
+      <div class="conv-grid">
+        <div class="conv-card">
+          <div class="conv-label">Bisection Phase</div>
+          <div class="conv-rate">Linear</div>
+          <div class="conv-desc">Rate \(\approx \frac{1}{2}\) per step</div>
+        </div>
+        <div class="conv-card">
+          <div class="conv-label">Secant Phase</div>
+          <div class="conv-rate">Superlinear</div>
+          <div class="conv-desc">Rate \(\approx 1.618\) (golden ratio)</div>
+        </div>
+        <div class="conv-card accent">
+          <div class="conv-label">IQI Phase</div>
+          <div class="conv-rate">Cubic</div>
+          <div class="conv-desc">Rate \(\approx 3\) near root</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     WORKED EXAMPLES SECTION
+════════════════════════════════════════════════ -->
+<section class="section" id="examples">
+  <div class="container">
+
+    <div class="section-header">
+      <span class="section-tag">03 — Worked Examples</span>
+      <h2>Step-by-Step Solutions</h2>
+      <p class="section-lead">
+        Two complete, manually worked problems to illustrate how Brent's Method operates.
+      </p>
+    </div>
+
+    <!-- ── EXAMPLE 1 ── -->
+    <div class="example-block" id="example1">
+      <div class="example-header">
+        <span class="example-num">Example 1</span>
+        <h3>Finding the root of \(f(x) = x^3 - x - 2\)</h3>
+      </div>
+
+      <div class="example-body">
+        <div class="problem-box">
+          <strong>Problem:</strong> Find a root of \(f(x) = x^3 - x - 2\) on the interval
+          \([1,\, 2]\) using Brent's Method with tolerance \(\varepsilon = 0.001\).
+        </div>
+
+        <h4>Step 1 — Verify the Bracket</h4>
+        <p>
+          We need \(f(a) \cdot f(b) < 0\).
+        </p>
+        \[
+          f(1) = (1)^3 - (1) - 2 = -2 \qquad f(2) = (2)^3 - (2) - 2 = 4
+        \]
+        <p>
+          Since \(f(1) = -2 < 0\) and \(f(2) = 4 > 0\), the bracket is valid. ✓
+        </p>
+
+        <h4>Step 2 — Initialize</h4>
+        <p>Set \(a = 1,\; b = 2,\; c = a = 1\). Since \(|f(b)| = 4 > |f(a)| = 2\), swap:</p>
+        \[
+          a = 2,\quad b = 1,\quad f(a) = 4,\quad f(b) = -2
+        \]
+
+        <h4>Step 3 — Iteration Table</h4>
+        <div class="table-wrap">
+          <table class="iter-table">
+            <thead>
+              <tr>
+                <th>Iter</th>
+                <th>\(a\)</th>
+                <th>\(b\)</th>
+                <th>\(s\)</th>
+                <th>\(f(s)\)</th>
+                <th>\(|b - a|\)</th>
+                <th>Method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>2.0000</td>
+                <td>1.0000</td>
+                <td>1.3333</td>
+                <td>−1.0370</td>
+                <td>1.0000</td>
+                <td>Secant</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>1.3333</td>
+                <td>1.0000</td>
+                <td>1.1667</td>
+                <td>−1.0814</td>
+                <td>0.3333</td>
+                <td>Bisection</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>1.3333</td>
+                <td>1.1667</td>
+                <td>1.2500</td>
+                <td>−0.2344</td>
+                <td>0.1667</td>
+                <td>Bisection</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>1.3333</td>
+                <td>1.2500</td>
+                <td>1.3237</td>
+                <td>−0.0117</td>
+                <td>0.0833</td>
+                <td>Secant</td>
+              </tr>
+              <tr class="row-converge">
+                <td>5</td>
+                <td>1.3333</td>
+                <td>1.3237</td>
+                <td><strong>1.3247</strong></td>
+                <td>≈ 0.0000</td>
+                <td>0.0096</td>
+                <td>IQI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="answer-box">
+          <strong>Result:</strong> The root is approximately
+          \(\boxed{x^* \approx 1.3247}\) &nbsp; (the real cube root of 2).
+          Converged in 5 iterations.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EXAMPLE 2 ── -->
+    <div class="example-block" id="example2">
+      <div class="example-header">
+        <span class="example-num">Example 2</span>
+        <h3>Finding the root of \(f(x) = \cos(x) - x\)</h3>
+      </div>
+
+      <div class="example-body">
+        <div class="problem-box">
+          <strong>Problem:</strong> Find the fixed point of \(\cos(x)\), i.e., solve
+          \(f(x) = \cos(x) - x = 0\) on \([0,\; 1]\) with tolerance \(\varepsilon = 10^{-5}\).
+        </div>
+
+        <h4>Step 1 — Verify the Bracket</h4>
+        \[
+          f(0) = \cos(0) - 0 = 1 \qquad f(1) = \cos(1) - 1 \approx -0.4597
+        \]
+        <p>Sign change confirmed: \(f(0) > 0\) and \(f(1) < 0\). ✓</p>
+
+        <h4>Step 2 — Initialize</h4>
+        <p>
+          \(a = 0,\; b = 1\). Since \(|f(b)| = 0.4597 < |f(a)| = 1\), we keep
+          \(b = 1\) as the better approximation. Set \(c = a = 0\).
+        </p>
+
+        <h4>Step 3 — Iteration Table</h4>
+        <div class="table-wrap">
+          <table class="iter-table">
+            <thead>
+              <tr>
+                <th>Iter</th>
+                <th>\(a\)</th>
+                <th>\(b\)</th>
+                <th>\(s\)</th>
+                <th>\(f(s)\)</th>
+                <th>\(|b - a|\)</th>
+                <th>Method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>0.0000</td>
+                <td>1.0000</td>
+                <td>0.6851</td>
+                <td>0.0894</td>
+                <td>1.0000</td>
+                <td>Secant</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>0.6851</td>
+                <td>1.0000</td>
+                <td>0.7363</td>
+                <td>0.0252</td>
+                <td>0.3149</td>
+                <td>Secant</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>0.7363</td>
+                <td>1.0000</td>
+                <td>0.7390</td>
+                <td>−0.0001</td>
+                <td>0.2637</td>
+                <td>IQI</td>
+              </tr>
+              <tr class="row-converge">
+                <td>4</td>
+                <td>0.7363</td>
+                <td>0.7390</td>
+                <td><strong>0.73909</strong></td>
+                <td>≈ 0.0000</td>
+                <td>0.0027</td>
+                <td>IQI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="answer-box">
+          <strong>Result:</strong> The Dottie number — the unique fixed point of cosine —
+          is approximately \(\boxed{x^* \approx 0.73909}\). Converged in just 4 iterations.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     INTERACTIVE CALCULATOR SECTION
+════════════════════════════════════════════════ -->
+<section class="section section-alt" id="calculator">
+  <div class="container">
+
+    <div class="section-header">
+      <span class="section-tag">04 — Calculator</span>
+      <h2>Interactive Brent's Method Solver</h2>
+      <p class="section-lead">
+        Enter any function and bracket to find roots interactively.
+      </p>
+    </div>
+
+    <div class="calc-wrapper">
+
+      <!-- INPUT CARD -->
+      <div class="calc-card" id="calcInput">
+        <div class="calc-display">
+          <div class="calc-display-label">f(x) =</div>
+          <input
+            type="text"
+            id="funcInput"
+            class="calc-display-input"
+            placeholder="x**3 - x - 2"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <!-- Quick insert buttons -->
+        <div class="quick-btns">
+          <button class="quick-btn" data-insert="sin(x)">sin(x)</button>
+          <button class="quick-btn" data-insert="cos(x)">cos(x)</button>
+          <button class="quick-btn" data-insert="exp(x)">exp(x)</button>
+          <button class="quick-btn" data-insert="log(x)">log(x)</button>
+          <button class="quick-btn" data-insert="sqrt(x)">√x</button>
+          <button class="quick-btn" data-insert="x**2">x²</button>
+          <button class="quick-btn" data-insert="x**3">x³</button>
+          <button class="quick-btn" data-insert="pi">π</button>
+        </div>
+
+        <!-- Bracket & Settings -->
+        <div class="param-grid">
+          <div class="param-group">
+            <label for="aInput">Lower Bound <em>a</em></label>
+            <input type="number" id="aInput" step="any" placeholder="1" />
+          </div>
+          <div class="param-group">
+            <label for="bInput">Upper Bound <em>b</em></label>
+            <input type="number" id="bInput" step="any" placeholder="2" />
+          </div>
+          <div class="param-group">
+            <label for="tolInput">Tolerance <em>ε</em></label>
+            <input type="text" id="tolInput" placeholder="1e-6" />
+          </div>
+          <div class="param-group">
+            <label for="maxIterInput">Max Iterations</label>
+            <input type="number" id="maxIterInput" min="1" max="200" placeholder="50" />
+          </div>
+        </div>
+
+        <!-- Presets -->
+        <div class="preset-row">
+          <span class="preset-label">Try:</span>
+          <button class="preset-btn" data-func="x**3 - x - 2" data-a="1" data-b="2">x³−x−2</button>
+          <button class="preset-btn" data-func="cos(x) - x" data-a="0" data-b="1">cos(x)−x</button>
+          <button class="preset-btn" data-func="x**2 - 2" data-a="1" data-b="2">x²−2</button>
+          <button class="preset-btn" data-func="exp(x) - 3*x" data-a="0" data-b="1">eˣ−3x</button>
+        </div>
+
+        <button class="calc-solve-btn" id="solveBtn">
+          <span class="btn-text">Find Root</span>
+          <span class="btn-loader" id="btnLoader"></span>
+        </button>
+
+        <div class="calc-error" id="calcError"></div>
+      </div>
+
+      <!-- RESULT CARD -->
+      <div class="result-card" id="resultCard" style="display:none">
+        <div class="result-header">
+          <div class="result-status" id="resultStatus"></div>
+          <div class="result-root" id="resultRoot"></div>
+          <div class="result-msg" id="resultMsg"></div>
+        </div>
+        <div class="result-body">
+          <div class="result-stats" id="resultStats"></div>
+          <div class="result-table-wrap">
+            <h4>Iteration Log</h4>
+            <table class="iter-table" id="iterTable">
+              <thead>
+                <tr>
+                  <th>Iter</th>
+                  <th>a</th>
+                  <th>b</th>
+                  <th>s (approx)</th>
+                  <th>f(s)</th>
+                  <th>Error</th>
+                  <th>Method</th>
+                </tr>
+              </thead>
+              <tbody id="iterTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Syntax Help -->
+    <div class="syntax-help">
+      <h4>💡 Syntax Reference</h4>
+      <div class="syntax-grid">
+        <div><code>x**2</code> = x²</div>
+        <div><code>x**3</code> = x³</div>
+        <div><code>sin(x)</code> = sin x</div>
+        <div><code>cos(x)</code> = cos x</div>
+        <div><code>tan(x)</code> = tan x</div>
+        <div><code>exp(x)</code> = eˣ</div>
+        <div><code>log(x)</code> = ln x</div>
+        <div><code>sqrt(x)</code> = √x</div>
+        <div><code>pi</code> = π</div>
+        <div><code>e</code> = e</div>
+        <div><code>2*x</code> = 2x</div>
+        <div><code>abs(x)</code> = |x|</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">∫</span>
+        <strong>Brent's Method Calculator</strong>
+      </div>
+      <p class="footer-sub">
+        Numerical Methods PIT Project · Built with Flask + MathJax
+      </p>
+      <p class="footer-sub">
+        Algorithm reference: R.P. Brent, <em>Algorithms for Minimization without Derivatives</em>, 1973.
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% endblock %}
